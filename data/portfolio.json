@@ -11,11 +11,19 @@
       "label": "View My Projects",
       "link": "#projects"
     },
+
+
+
+
     "about": [
       "I am Mike Anthony B. Pacres, a BSIT student at Caraga State University who enjoys combining visual art with practical web development.",
       "I have a strong background and interest in drawing, painting, and digital art alongside building clean websites and interactive JavaScript applications.",
       "My goal is to keep growing both my creative art skills and my technical software skills so I can build thoughtful digital projects and pursue my creative career."
     ],
+
+
+
+
     "interests": [
       "Hyper Realism Art",
       "Painting",
@@ -23,6 +31,10 @@
       "Digital Art"
     ]
   },
+
+
+
+
   "skills": [
     {
       "category": "Core Skills",
@@ -34,6 +46,10 @@
       ]
     }
   ],
+
+
+
+
   "projects": [
     {
       "title": "Calculator",
@@ -73,6 +89,10 @@
       "link": "#"
     }
   ],
+
+
+
+
   "education": [
     {
       "institution": "Caraga State University",
@@ -95,6 +115,10 @@
       "years": "2018 - 2019"
     }
   ],
+
+
+
+
   "socialLinks": [
     {
       "platform": "Gmail",
@@ -112,6 +136,10 @@
       "url": "https://github.com/mikepacres/pacres-mikeanthony-portfolio.git"
     }
   ],
+
+
+
+
   "footer": {
     "studentName": "Mike Anthony B. Pacres",
     "copyright": "© 2026 Mike Anthony B. Pacres. All rights reserved."
