@@ -1,170 +1,155 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio</title>
-
-  <!-- Link to the stylesheet (all the colors, spacing, and layout) -->
-  <link rel="stylesheet" href="css/style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PORTFOLIO</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
 
-<!-- =====================================================
-     HEADER: top navigation bar (stays visible when scrolling)
-     ===================================================== -->
 <header class="site-header">
-  <nav class="navbar container" aria-label="Primary Navigation">
+    <nav class="navbar container" aria-label="Primary navigation">
+        <a href="#home" class="brand" id="brand">Portfolio</a>
 
-    <!-- Logo / name (JS fills in the real name from portfolio.json) -->
-    <a href="#home" class="brand" id="brand">Portfolio</a>
+        <button type="button"
+                class="menu-toggle"
+                id="menuToggle"
+                aria-expanded="false"
+                aria-controls="navLinks"
+                aria-label="Open Menu">Menu</button>
 
-    <!-- Menu button (only visible on phones) -->
-    <button
-            type="button"
-            class="menu-toggle"
-            id="menuToggle"
-            aria-expanded="false"
-            aria-controls="navLinks"
-            aria-label="Open menu"
-    >
-      Menu
-    </button>
-
-    <!-- Navigation links + theme (dark/light) button -->
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#home" class="nav-link">Home</a></li>
-      <li><a href="#about" class="nav-link">About</a></li>
-      <li><a href="#skills" class="nav-link">Skills</a></li>
-      <li><a href="#projects" class="nav-link">Projects</a></li>
-      <li><a href="#education" class="nav-link">Education</a></li>
-      <li><a href="#contact" class="nav-link">Contact</a></li>
-      <li>
-        <button
-                type="button"
-                class="theme-toggle"
-                id="themeToggle"
-                aria-label="Switch to light mode"
-        >
-          <span class="theme-icon" aria-hidden="true">☀</span>
-        </button>
-      </li>
-    </ul>
-  </nav>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="nav-link">HOME</a></li>
+            <li><a href="#about" class="nav-link">ABOUT</a></li>
+            <li><a href="#skills" class="nav-link">SKILLS</a></li>
+            <li><a href="#projects" class="nav-link">PROJECTS</a></li>
+            <li><a href="#education" class="nav-link">EDUCATION</a></li>
+            <li><a href="#contact" class="nav-link">CONTACT</a></li>
+            <li>
+                <button type="button"
+                        class="theme-toggle"
+                        id="themeToggle"
+                        aria-label="switch to light mode">
+                    <span class="theme-icon" aria-hidden="true">☀</span>
+                </button>
+            </li>
+        </ul>
+    </nav>
 </header>
 
 
-<!-- =====================================================
-     STATUS MESSAGES: shown while loading or if loading fails
-     ===================================================== -->
+
+
+<!-- MAO NI MO GAWAS PAG LOADING -->
 <div id="loadingState" class="container status-message" role="status">
-  Loading portfolio data...
+    Loading portfolio data...
 </div>
 
+<!-- MAO NI MO GAWAS PAG MAG ERROR -->
 <div id="errorState" class="container status-message error" role="alert" hidden>
-  <p id="errorMessage"></p>
-  <button type="button" class="btn" id="retryBtn">Retry</button>
+    <p id="errorMessage"></p>
+    <button type="button" class="btn" id="retryBtn">RETRY</button>
 </div>
 
 
-<!-- =====================================================
-     MAIN CONTENT: filled in by js/script.js using the data
-     from data/portfolio.json
-     ===================================================== -->
+
+
+
+<!-- MAO NI PART SA NAME OG TAGLINE TIMAN-E! -->
 <main id="main" hidden>
 
-  <!-- HOME / HERO: first thing visitors see -->
-  <section id="home" class="hero section container">
-    <div class="hero-content">
-      <p id="heroGreeting" class="hero-greeting"></p>
-      <h1 id="heroName"></h1>
-      <p id="heroTitle" class="hero-role"></p>
-      <p id="heroTagline" class="hero-tagline"></p>
-      <div id="heroActions" class="hero-actions"></div>
-    </div>
+    <section id="home" class="hero section container">
+        <div class="hero-content">
+            <p id="heroGreeting" class="hero-greeting"></p>
+            <h1 id="heroName"></h1>
+            <p id="heroTitle" class="hero-role"></p>
+            <p id="heroTagline" class="hero-tagline"></p>
+            <div id="heroActions" class="hero-actions"></div>
+        </div>
 
-    <div class="hero-media">
-      <!-- If the image file is missing, the image hides itself -->
-      <img
-              id="profileImage"
-              src="images/profile.jpg"
-              alt="Profile picture"
-              onerror="this.style.display='none'"
-      />
-    </div>
-  </section>
+        <div class="hero-media">
+            <img id="profileImage"
+                 src="images/profile.jpg"
+                 alt="Profile picture"
+                 onerror="this.style.display='none'"/>
+        </div>
+    </section>
 
-  <!-- ABOUT ME -->
-  <section id="about" class="section container">
-    <h2 class="section-title">About Me</h2>
-    <div id="aboutText" class="about-text"></div>
-    <ul id="interestList" class="tag-list" aria-label="Interests"></ul>
-  </section>
 
-  <!-- SKILLS -->
-  <section id="skills" class="section container">
-    <h2 class="section-title">Skills</h2>
-    <div id="skillsContainer"></div>
-  </section>
 
-  <!-- PROJECTS (with search box and filter buttons) -->
-  <section id="projects" class="section container">
-    <h2 class="section-title">Projects</h2>
 
-    <div class="project-controls">
-      <input
-              type="search"
-              id="projectSearch"
-              class="search-input"
-              placeholder="Search projects or skills..."
-              aria-label="Search projects"
-      />
-      <!-- Filter buttons (All, HTML, CSS...) are created by JS -->
-      <div
-              id="projectFilters"
-              class="filter-group"
-              role="group"
-              aria-label="Filter projects by technology"
-      ></div>
-    </div>
+    <!-- OH KANI MAOO NING ABOUT ME -->
+    <section id="about" class="section container">
+        <h2 class="section-title">ABOUT ME</h2>
+        <div id="aboutText" class="about-text"></div>
+        <ul id="interestList" class="tag-list" aria-label="Interests"></ul>
+    </section>
 
-    <p id="projectCount" class="muted"></p>
-    <div id="projectsContainer" class="projects-grid"></div>
-  </section>
+    <!-- KINTAHAY SKILLS NI -->
+    <section id="skills" class="section container">
+        <h2 class="section-title">Skills</h2>
+        <div id="skillsContainer"></div>
+    </section>
 
-  <!-- EDUCATION -->
-  <section id="education" class="section container">
-    <h2 class="section-title">Education</h2>
-    <ul id="educationContainer"></ul>
-  </section>
 
-  <!-- CONTACT -->
-  <section id="contact" class="section container">
-    <h2 class="section-title">Contact</h2>
-    <ul id="contactContainer"></ul>
-  </section>
 
+
+    <!-- KINTAHAY PROJECTS NI -->
+    <section id="projects" class="section container">
+        <h2 class="section-title">PROJECTS</h2>
+        <div class="project-controls">
+            <input type="search"
+                   id="projectSearch"
+                   class="search-input"
+                   placeholder="Search projects or skills..."
+                   aria-label="Search projects"/>
+            <div id="projectFilters"
+                 class="filter-group"
+                 role="group"
+                 aria-label="Filter projects by technology">
+            </div>
+        </div>
+
+        <p id="projectCount" class="muted"></p>
+        <div id="projectsContainer" class="projects-grid"></div>
+    </section>
+
+
+
+
+    <!--KINTAHAY MAO NI MGA SKWELAHAN NAKO -->
+    <section id="education" class="section container">
+        <h2 class="section-title">EDUCATION</h2>
+        <ul id="educationContainer"></ul>
+    </section>
+
+
+
+
+    <!-- CONTACTS KINTAHAY NI -->
+    <section id="contact" class="section container">
+        <h2 class="section-title">CONTACTS</h2>
+        <ul id="contactContainer"></ul>
+    </section>
 </main>
 
 
-<!-- =====================================================
-     FOOTER
-     ===================================================== -->
+
+<!-- OH UNYA MAO NI ANG FOOTER -->
 <footer class="site-footer">
-  <div class="container footer-inner">
-    <p id="footerText"></p>
-    <p id="copyright"></p>
-    <button type="button" class="btn btn-outline" id="backToTop" hidden>
-      Back to Top ↑
-    </button>
-  </div>
+    <div class="container footer-inner">
+        <p id="footerText"></p>
+        <p id="copyright"></p>
+        <button type="button" class="btn btn-outline" id="backToTop" hidden>BACK TO TOP ↑
+        </button>
+    </div>
 </footer>
 
-<!-- Small popup message (used when you copy the email) -->
+
+
 <div id="toast" role="status" aria-live="polite"></div>
 
-<!-- The JavaScript file goes LAST so the page is ready before it runs -->
 <script src="js/script.js"></script>
 </body>
 </html>
